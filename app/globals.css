@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --abyss: #02060d;
+  --deep: #04263f;
+  --teal: #5ee9ff;
+  --sang: #c91414;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 800px at 50% -10%, rgba(10, 74, 114, 0.45), transparent 60%),
+    radial-gradient(900px 700px at 90% 20%, rgba(94, 233, 255, 0.06), transparent 60%),
+    linear-gradient(180deg, #02060d 0%, #03101e 30%, #02080f 70%, #01040a 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), "Heebo", serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .glass {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.015) 100%
+    );
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 30px 80px -30px rgba(0, 0, 0, 0.7);
+  }
+  .glass-strong {
+    background: linear-gradient(
+      135deg,
+      rgba(94, 233, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(94, 233, 255, 0.18);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 0 60px -10px rgba(94, 233, 255, 0.15),
+      0 30px 80px -30px rgba(0, 0, 0, 0.8);
+  }
+  .text-glow {
+    text-shadow:
+      0 0 20px rgba(94, 233, 255, 0.25),
+      0 0 60px rgba(94, 233, 255, 0.1);
+  }
+  .text-glow-strong {
+    text-shadow:
+      0 0 12px rgba(94, 233, 255, 0.6),
+      0 0 40px rgba(94, 233, 255, 0.35),
+      0 0 90px rgba(94, 233, 255, 0.18);
+  }
+  .text-glow-red {
+    text-shadow:
+      0 0 12px rgba(255, 50, 50, 0.55),
+      0 0 40px rgba(201, 20, 20, 0.35);
+  }
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .vignette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 50%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+  }
+  .caustics {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(94, 233, 255, 0.12), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(94, 233, 255, 0.08), transparent 50%),
+      radial-gradient(circle at 50% 80%, rgba(94, 233, 255, 0.05), transparent 45%);
+  }
+  .stroke-glow {
+    filter: drop-shadow(0 0 8px rgba(94, 233, 255, 0.5));
+  }
+  .stroke-glow-red {
+    filter: drop-shadow(0 0 8px rgba(255, 60, 60, 0.5));
+  }
+  .mask-fade-y {
+    mask-image: linear-gradient(180deg, transparent 0%, black 15%, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 15%, black 85%, transparent 100%);
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #02060d;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #073554, #04263f);
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
