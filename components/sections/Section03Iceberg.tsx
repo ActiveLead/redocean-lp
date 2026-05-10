@@ -7,7 +7,7 @@ import Bubbles from "../decorations/Bubbles";
 export default function Section03Iceberg() {
   const reduce = useReducedMotion();
   return (
-    <SectionShell ariaLabel="הקרחון — לידים בשלים מול קפואים" className="relative py-28 sm:py-40">
+    <SectionShell ariaLabel="הקרחון — לידים בשלים מול קפואים" className="relative py-28 sm:py-40 section-divider">
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent via-deep-900/40 to-abyss-950" />
       <Bubbles count={12} />
 

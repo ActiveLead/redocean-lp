@@ -27,38 +27,60 @@ export default function Section01Flooded() {
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <Eyebrow>תחנה 01 · ההצפה</Eyebrow>
-          <h2 className="mt-6 font-display text-balance text-3xl font-black leading-tight text-white text-glow sm:text-5xl md:text-6xl">
+          <motion.h2
+            initial={{ opacity: 0, y: 28, filter: "blur(10px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 font-display text-balance text-3xl font-black leading-tight text-white text-glow sm:text-5xl md:text-6xl"
+          >
             הספינה טובעת בלידים
             <br />
             <span className="text-white/70">
               אבל כמות העסקאות לא שווה את ההרפתקה
             </span>
-          </h2>
+          </motion.h2>
         </div>
 
         <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:items-center">
           <motion.div
+            initial={{ opacity: 0, y: 30, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            whileHover={{ y: -6, scale: 1.015 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             animate={reduce ? undefined : { y: [0, -10, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
             className="relative mx-auto w-full max-w-xl"
           >
             <FakeAdCard />
           </motion.div>
 
           <div className="space-y-6 text-pretty text-base leading-relaxed text-white/80 sm:text-lg">
-            <p>היום, כל אחד יכול לייצר תוכן בעזרת AI.</p>
-            <p>
-              וכל אחד יכול ללחוץ על כפתור ה־
-              <span className="rounded-md bg-[#1877F2]/30 px-2 py-0.5 font-semibold text-white">
-                Boost
-              </span>{" "}
-              הכחול,
-              <br />
-              להגדיר תקציב פרסום ולהפיץ את התוכן להמונים.
-            </p>
-            <p className="text-white/55">
-              התוצאה: שוק מוצף, לידים זולים, ועסקאות שלא מצדיקות את הדלק.
-            </p>
+            {[
+              <>היום, כל אחד יכול לייצר תוכן בעזרת AI.</>,
+              <>
+                וכל אחד יכול ללחוץ על כפתור ה־
+                <span className="rounded-md bg-[#1877F2]/30 px-2 py-0.5 font-semibold text-white">
+                  Boost
+                </span>{" "}
+                הכחול,
+                <br />
+                להגדיר תקציב פרסום ולהפיץ את התוכן להמונים.
+              </>,
+              <span className="text-white/55">
+                התוצאה: שוק מוצף, לידים זולים, ועסקאות שלא מצדיקות את הדלק.
+              </span>,
+            ].map((content, i) => (
+              <motion.p
+                key={i}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.9, delay: 0.2 + i * 0.14, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {content}
+              </motion.p>
+            ))}
           </div>
         </div>
       </div>

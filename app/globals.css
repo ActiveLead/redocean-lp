@@ -123,6 +123,25 @@ body {
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+  .section-divider {
+    position: relative;
+  }
+  .section-divider::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      to left,
+      transparent,
+      rgba(94, 233, 255, 0.18) 30%,
+      rgba(94, 233, 255, 0.35) 50%,
+      rgba(94, 233, 255, 0.18) 70%,
+      transparent
+    );
+    pointer-events: none;
+  }
 }
 
 ::-webkit-scrollbar {

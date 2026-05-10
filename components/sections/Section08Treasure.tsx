@@ -13,30 +13,48 @@ export default function Section08Treasure() {
         <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
           <div>
             <Eyebrow tone="gold">תחנה 08 · ההצעה</Eyebrow>
-            <h2 className="mt-6 font-display text-3xl font-black leading-tight text-white text-glow sm:text-5xl md:text-6xl">
+            <motion.h2
+              initial={{ opacity: 0, y: 28, filter: "blur(10px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 font-display text-3xl font-black leading-tight text-white text-glow sm:text-5xl md:text-6xl"
+            >
               ההצעה
               <br />
               <span className="text-white/70">מוכן לשים יד על השלל?</span>
-            </h2>
+            </motion.h2>
             <div className="mt-8 space-y-5 text-pretty text-base leading-relaxed text-white/80 sm:text-lg">
-              <p>
-                הכסף הוא לא העיקר…
-                <br />
-                העיקר הוא לייצר מודל שיווקי רזה
-                <br />
-                שלא משעבד אתכם,
-                <br />
-                ומאפשר לכם להרוויח טוב
-                <br />
-                גם בלי להיות סביב העבודה כל היום.
-              </p>
-              <p className="font-display text-2xl font-bold text-white text-glow sm:text-3xl">
-                איכות החיים שלכם —
-                <br />
-                <span className="bg-gradient-to-l from-amber-200 via-amber-100 to-white bg-clip-text text-transparent">
-                  זה האוצר האמיתי.
-                </span>
-              </p>
+              {[
+                <>
+                  הכסף הוא לא העיקר…
+                  <br />
+                  העיקר הוא לייצר מודל שיווקי רזה
+                  <br />
+                  שלא משעבד אתכם,
+                  <br />
+                  ומאפשר לכם להרוויח טוב
+                  <br />
+                  גם בלי להיות סביב העבודה כל היום.
+                </>,
+                <span className="font-display text-2xl font-bold text-white text-glow sm:text-3xl">
+                  איכות החיים שלכם —
+                  <br />
+                  <span className="bg-gradient-to-l from-amber-200 via-amber-100 to-white bg-clip-text text-transparent">
+                    זה האוצר האמיתי.
+                  </span>
+                </span>,
+              ].map((content, i) => (
+                <motion.p
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.9, delay: 0.25 + i * 0.2, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {content}
+                </motion.p>
+              ))}
             </div>
           </div>
 

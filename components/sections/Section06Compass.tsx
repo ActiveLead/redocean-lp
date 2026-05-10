@@ -6,7 +6,7 @@ import Eyebrow from "../Eyebrow";
 export default function Section06Compass() {
   const reduce = useReducedMotion();
   return (
-    <SectionShell ariaLabel="המצפן — איך לנווט" className="relative py-28 sm:py-40">
+    <SectionShell ariaLabel="המצפן — איך לנווט" className="relative py-28 sm:py-40 section-divider">
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-abyss-950 via-deep-900/40 to-abyss-950" />
 
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
