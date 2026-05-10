@@ -54,6 +54,17 @@ const config: Config = {
           "0%, 100%": { opacity: "0.95" },
           "50%": { opacity: "0.6" },
         },
+        lightning: {
+          "0%, 88%, 100%": { opacity: "0" },
+          "89%": { opacity: "1" },
+          "90%": { opacity: "0.2" },
+          "91%": { opacity: "1" },
+          "93%": { opacity: "0" },
+        },
+        glowPulse: {
+          "0%, 100%": { opacity: "0.6", transform: "scale(1)" },
+          "50%": { opacity: "1", transform: "scale(1.08)" },
+        },
         ripple: {
           "0%": { transform: "scale(0.9)", opacity: "0.7" },
           "100%": { transform: "scale(2.4)", opacity: "0" },
@@ -85,6 +96,8 @@ const config: Config = {
         wave: "wave 14s ease-in-out infinite",
         shimmer: "shimmer 6s linear infinite",
         pulseGlow: "pulseGlow 3.5s ease-in-out infinite",
+        lightning: "lightning 10s ease-in-out infinite",
+        glowPulse: "glowPulse 4s ease-in-out infinite",
       },
     },
   },

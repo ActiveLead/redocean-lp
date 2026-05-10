@@ -88,9 +88,10 @@ export default function Section07RedToBlue() {
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
+              whileHover={{ y: -5, scale: 1.02 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 1, delay: 0.1 }}
-              className="glass relative overflow-hidden rounded-2xl border-sang-500/20 p-8"
+              className="glass relative overflow-hidden rounded-2xl border-sang-500/20 p-8 cursor-default"
             >
               <div className="text-xs uppercase tracking-[0.3em] text-sang-400">אוקיינוס אדום</div>
               <div className="mt-2 font-display text-2xl font-bold text-white">השוק כמו שהוא היום</div>
@@ -105,9 +106,10 @@ export default function Section07RedToBlue() {
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
+              whileHover={{ y: -5, scale: 1.02 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 1, delay: 0.25 }}
-              className="glass-strong relative overflow-hidden rounded-2xl p-8"
+              className="glass-strong relative overflow-hidden rounded-2xl p-8 cursor-default"
             >
               <div className="text-xs uppercase tracking-[0.3em] text-teal-glow">אוקיינוס כחול</div>
               <div className="mt-2 font-display text-2xl font-bold text-white">המקום שאליו אנחנו לוקחים אותך</div>

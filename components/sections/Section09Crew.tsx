@@ -6,36 +6,57 @@ import Eyebrow from "../Eyebrow";
 export default function Section09Crew() {
   const reduce = useReducedMotion();
   return (
-    <SectionShell ariaLabel="הצוות שבספינה" className="relative py-28 sm:py-40">
+    <SectionShell ariaLabel="הצוות שבספינה" className="relative py-28 sm:py-40 section-divider">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-teal-glow/40 to-transparent" />
 
       <div className="relative mx-auto max-w-5xl px-6 sm:px-8 text-center">
         <Eyebrow>תחנה 09 · הצוות</Eyebrow>
-        <h2 className="mt-6 font-display text-balance text-3xl font-black leading-tight text-white text-glow sm:text-5xl md:text-6xl">
+        <motion.h2
+          initial={{ opacity: 0, y: 28, filter: "blur(10px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-6 font-display text-balance text-3xl font-black leading-tight text-white text-glow sm:text-5xl md:text-6xl"
+        >
           הצוות שבספינה
           <br />
           <span className="text-white/70">אתה לא הקפטן היחידי</span>
-        </h2>
+        </motion.h2>
 
         <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           animate={reduce ? undefined : { x: [-10, 10, -10] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
           className="relative mx-auto mt-16 w-full max-w-3xl"
         >
           <SailingShip />
         </motion.div>
 
         <div className="mx-auto mt-10 max-w-2xl space-y-5 text-pretty text-base leading-relaxed text-white/80 sm:text-lg">
-          <p>אתם לא יוצאים למסע הזה לבד.</p>
-          <p>
-            יחד איתכם יש צוות מסור בספינה
-            <br />
-            שמבטיח שהספינה הזו תדע לעמוד מול כל סופה וסערה
-            <br />
-            שעוד תגיע, ותגיע,
-            <br />
-            <span className="text-white">כי אלה החיים בישראל.</span>
-          </p>
+          {[
+            <>אתם לא יוצאים למסע הזה לבד.</>,
+            <>
+              יחד איתכם יש צוות מסור בספינה
+              <br />
+              שמבטיח שהספינה הזו תדע לעמוד מול כל סופה וסערה
+              <br />
+              שעוד תגיע, ותגיע,
+              <br />
+              <span className="text-white">כי אלה החיים בישראל.</span>
+            </>,
+          ].map((content, i) => (
+            <motion.p
+              key={i}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.9, delay: 0.3 + i * 0.18, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {content}
+            </motion.p>
+          ))}
         </div>
       </div>
     </SectionShell>

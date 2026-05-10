@@ -22,30 +22,49 @@ export default function Section10Anchor() {
           </motion.div>
           <div>
             <Eyebrow>תחנה 10 · העוגן</Eyebrow>
-            <h2 className="mt-6 font-display text-3xl font-black leading-tight text-white text-glow sm:text-5xl md:text-6xl">
+            <motion.h2
+              initial={{ opacity: 0, y: 28, filter: "blur(10px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 font-display text-3xl font-black leading-tight text-white text-glow sm:text-5xl md:text-6xl"
+            >
               העוגן
               <br />
               <span className="text-white/70">האחריות</span>
-            </h2>
+            </motion.h2>
             <div className="mt-8 space-y-5 text-pretty text-base leading-relaxed text-white/80 sm:text-lg">
-              <p>
-                לא תשמע כאן הבטחות מפוצצות
-                <br />
-                שיגרמו לך להפליג בדמיון.
-              </p>
-              <p>
-                במקום הזה —
-                <br />
-                אתן לך עוגן אחר.
-              </p>
+              {[
+                <>
+                  לא תשמע כאן הבטחות מפוצצות
+                  <br />
+                  שיגרמו לך להפליג בדמיון.
+                </>,
+                <>
+                  במקום הזה —
+                  <br />
+                  אתן לך עוגן אחר.
+                </>,
+              ].map((content, i) => (
+                <motion.p
+                  key={i}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.9, delay: 0.2 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {content}
+                </motion.p>
+              ))}
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              whileHover={{ y: -4, scale: 1.02 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 1, delay: 0.4 }}
-              className="glass-strong mt-10 rounded-2xl p-7"
+              transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="glass-strong mt-10 rounded-2xl p-7 cursor-default"
             >
               <div className="text-xs uppercase tracking-[0.3em] text-teal-glow">אחריות ברורה</div>
               <p className="mt-3 font-display text-xl font-bold leading-snug text-white sm:text-2xl">
