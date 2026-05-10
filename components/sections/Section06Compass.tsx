@@ -22,21 +22,33 @@ export default function Section06Compass() {
               <span className="text-white/70">איך לנווט בעידן החדש</span>
             </h2>
             <div className="mt-8 space-y-5 text-pretty text-base leading-relaxed text-white/80 sm:text-lg">
-              <p>
-                הקלות ביצירת התוכן ובהפצה שלו, הביאה להצפה ברשתות
-                <br />
-                שגרמה לקהל להיות סקפטי יותר מאי פעם.
-              </p>
-              <p>
-                הקהל כבר לא מאמין לבולשיט שיווקי
-                <br />
-                או להבטחות מכל מיני מומחים באינסטגרם.
-              </p>
-              <p className="text-white">
-                השינוי הקיצוני הזה דורש גם מאיתנו
-                <br />
-                לקרוא את המפה ולנווט בהתאם.
-              </p>
+              {[
+                <>
+                  הפתרון הוא לא לצעוק יותר חזק מהמתחרים.
+                  <br />
+                  הוא לשנות את שדה הקרב כולו.
+                </>,
+                <>
+                  כשאתה ממוצב נכון — הלקוחות הנכונים
+                  <br />
+                  מוצאים אותך בעצמם, בלי להשוות מחירים.
+                </>,
+                <span className="font-semibold text-white">
+                  זה מה שמצפן אמיתי עושה:
+                  <br />
+                  מוביל אל המקום שבו אין מתחרים.
+                </span>,
+              ].map((content, i) => (
+                <motion.p
+                  key={i}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.9, delay: 0.15 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {content}
+                </motion.p>
+              ))}
             </div>
           </div>
         </div>

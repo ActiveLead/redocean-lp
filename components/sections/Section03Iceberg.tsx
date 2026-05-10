@@ -30,20 +30,28 @@ export default function Section03Iceberg() {
           </motion.div>
 
           <div className="space-y-6 text-pretty text-base leading-relaxed text-white/80 sm:text-lg">
-            <div className="glass rounded-2xl p-6">
+            <motion.div
+              whileHover={{ y: -4, scale: 1.02 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="glass rounded-2xl p-6 cursor-default"
+            >
               <div className="text-xs uppercase tracking-[0.25em] text-teal-glow">מעל המים</div>
               <div className="mt-1 font-display text-2xl font-bold text-white">לידים בשלים</div>
               <p className="mt-2 text-sm text-white/60">
                 הקצה הגלוי. אלה שמוכנים לקנות עכשיו.
               </p>
-            </div>
-            <div className="glass rounded-2xl p-6 border-white/5">
+            </motion.div>
+            <motion.div
+              whileHover={{ y: -4, scale: 1.02 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="glass rounded-2xl p-6 border-white/5 cursor-default"
+            >
               <div className="text-xs uppercase tracking-[0.25em] text-white/40">מתחת לפני המים</div>
               <div className="mt-1 font-display text-2xl font-bold text-white/90">לידים קפואים</div>
               <p className="mt-2 text-sm text-white/55">
                 הגוש הענק והבלתי נראה — שיגרור אותך למטה אם תנסה למכור להם בכוח.
               </p>
-            </div>
+            </motion.div>
             <p className="border-r-2 border-sang-500/60 pr-4 text-white/85">
               כל ניסיון למכור ללידים הקפואים, יוביל אותך לשחיקה עם יומן מלא בשיחות מכירה.
             </p>

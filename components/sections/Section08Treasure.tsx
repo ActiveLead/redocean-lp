@@ -12,9 +12,9 @@ export default function Section08Treasure() {
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
         <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
           <div>
-            <Eyebrow tone="gold">תחנה 08 · ההרצואה</Eyebrow>
+            <Eyebrow tone="gold">תחנה 08 · ההצעה</Eyebrow>
             <h2 className="mt-6 font-display text-3xl font-black leading-tight text-white text-glow sm:text-5xl md:text-6xl">
-              ההרצואה
+              ההצעה
               <br />
               <span className="text-white/70">מוכן לשים יד על השלל?</span>
             </h2>
